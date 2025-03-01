@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+{% block title %}
+    Starshop
+{% endblock %}
+{% block body %}
+<h1><strong>Startshop</strong>: your monopoly-busting option for Starship parts!</h1>
+
+<div>
+    Browse through {{ starshipCount }} starships !
+    {% if starshipCount > 400 %}
+        <p>
+            {# Do you think "shiploads" will pass the legal team? #}
+            That's a shipload  of ships!
+        </p>
+    {% endif %}
+</div>
+
+<div>
+    <h2>My Ship</h2>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <td>{{ myShip.name }}</td>
+        </tr>
+        <tr>
+            <th>Class</th>
+            <td>{{ myShip.class }}</td>
+        </tr>
+
+        <tr>
+            <th>Captain</th>
+            <td>{{ myShip.captain | upper | lower }}</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>{{ myShip.status }}</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}
