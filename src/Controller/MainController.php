@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Repository\StarShipRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -9,18 +10,13 @@ use Symfony\Component\Routing\Attribute\Route;
 class MainController extends AbstractController
 {
     #[Route('/')]
-    public function homePage(): Response
+    public function homePage(StarShipRepository $starShipRepository): Response
     {
-        $starshipCount = 459;
-        $myShip = [
-            'name' => 'USS LeafyCruiser (NCC-0001)',
-            'class' => 'Garden',
-            'captain' => 'Jean-Luc Pickles',
-            'status' => 'under construction'
-        ];
+        $ships = $starShipRepository->findAll();
+        $myShip = $ships[array_rand($ships)];
         return $this->render('main/homePage.html.twig', [
-            'starshipCount' => $starshipCount,
-            'myShip' => $myShip
+            'ships' => $ships,
+            'myShip' => $myShip,
         ]);
     }
 }
