@@ -22,4 +22,14 @@ readonly class StarShipRepository
             new StarShip(3, 'LeafyCruiser (NCC-0003)', 'Karden', 'Luc Pickles', 'constructed')
         ];
     }
+
+    public function findById(int $id): ?StarShip
+    {
+        foreach ($this->findAll() as $ship) {
+            if ($ship->getId() === $id) {
+                return $ship;
+            }
+        }
+        return null;
+    }
 }
